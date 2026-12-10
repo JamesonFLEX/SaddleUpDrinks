@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="J18hv6bP46Tp5tEKuE3OEEF1B4hrm8d5d71-QGOgGXM">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-bfa6R9xsb1VTQv+IDQHQYh/pCZzBFUR55YHbois4dW8=' 'sha256-owpOKlSdgCxcu9RiqLOOyrmP8D6zWfhlz3voVneJMck=' 'sha256-wt+x6j9S0VqLGf7RME9LBExwlt6uv6w/9/vro1LwoQg=' 'sha256-CecnUP3yYkK6GZru5mFrlJm1tNDdPqlVnhT62JgbXI4=' 'sha256-i9TChSt8zpVij4gkkrIQQCPsEudr6j0MRwtyNbnTzdY=' 'sha256-CMi87WQHmfpPrzgv+kghnPJMEOAsDpGhJHNQyc8sP/w=' 'sha256-zxqn8vfT3z1UXY91aPbVkfGq46BdPO0hYZdeoj5GeBk=' 'sha256-9Yvldy/T83bruPqyZW2GovzcJ59YzcLK1hqkHpha2VA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-bfa6R9xsb1VTQv+IDQHQYh/pCZzBFUR55YHbois4dW8=' 'sha256-owpOKlSdgCxcu9RiqLOOyrmP8D6zWfhlz3voVneJMck=' 'sha256-gIC/t1NJ0p5CQlj470oSbHsluM/fWn9h+sxXm9dMC+Y=' 'sha256-CecnUP3yYkK6GZru5mFrlJm1tNDdPqlVnhT62JgbXI4=' 'sha256-i9TChSt8zpVij4gkkrIQQCPsEudr6j0MRwtyNbnTzdY=' 'sha256-CMi87WQHmfpPrzgv+kghnPJMEOAsDpGhJHNQyc8sP/w=' 'sha256-zxqn8vfT3z1UXY91aPbVkfGq46BdPO0hYZdeoj5GeBk=' 'sha256-9Yvldy/T83bruPqyZW2GovzcJ59YzcLK1hqkHpha2VA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="preload" as="image" href="saddle-up-drinks-logo.webp?v=40" fetchpriority="high">
@@ -1201,6 +1201,7 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
   $('#su-send').addEventListener('click', function () {
     if (!ready()) return;
     var btn = this;
+    if (btn.dataset.sending === '1') return;   /* one request at a time: no duplicate inquiries */
     $('#su-err').hidden = true;
     if (!SU_CONFIG.formEndpoint) {
       window.location.href = mailto();
@@ -1208,6 +1209,7 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
       return;
     }
     if ($('#su-hp') && $('#su-hp').value) { finish(); return; }   /* bot trap */
+    btn.dataset.sending = '1';
     btn.classList.add('loading'); btn.textContent = 'Sending…';
     fetch(SU_CONFIG.formEndpoint, {
       method: 'POST',
@@ -1220,8 +1222,10 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
     }).then(function (r) {
       if (!r.ok) throw new Error('bad status');
       try { sessionStorage.setItem('su_first', st.name.trim().split(' ')[0] || ''); } catch (e) {}
-      window.location.href = 'thank-you.html';
+      try { sessionStorage.setItem('su_lead', JSON.stringify({ t: Date.now(), event_type: st.event || '', service: st.svc || '' })); } catch (e) {}
+      window.location.href = 'thank-you.html?sent=1';   /* ga.js sends generate_lead once from here */
     }).catch(function () {
+      btn.dataset.sending = '';
       $('#su-err').hidden = false;
     }).then(function () {
       btn.classList.remove('loading'); btn.textContent = 'Request my quote';
