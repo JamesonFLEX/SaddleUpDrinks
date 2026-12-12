@@ -37,6 +37,7 @@
     if (flagged) { try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {} }
     var fresh = lead && typeof lead.t === "number" && Date.now() - lead.t < 30 * 60 * 1000;
     if (fresh || (flagged && !storageOk)) {                       // storage blocked: fall back to the one-time URL flag
+      window.suConfirmedLead = { event_type: (fresh && lead.event_type) || "", service: (fresh && lead.service) || "" };  // read by pixel.js
       ev("generate_lead", {
         form_name: "quote_request",
         event_type: (fresh && lead.event_type) || "",
