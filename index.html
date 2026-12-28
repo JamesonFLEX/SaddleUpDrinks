@@ -727,7 +727,65 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   .book .fun{order:1;margin:26px 0 8px}
   .book .side>.bplate,.book .side>.faq,.book .side>.phone{order:2}
 }
-.legal a,.crumbs a,footer .w>span a{padding-block:6px}</style>
+.legal a,.crumbs a,footer .w>span a{padding-block:6px}
+/* ---------- 3D lineup showcase (skills: 3d-product-showcase, scroll-color-themes, label-to-3d-wrap) ---------- */
+.show3d{--th-bg:#14232B;--th-bg2:#1C3039;--th-accent:#F3C48A;--th-glow:rgba(243,196,138,.35);position:relative;z-index:21;background:var(--pitch);color:var(--on-dark);overflow-x:clip}
+.show3d .sx-intro{padding-block:96px 56px;max-width:1280px;margin:0 auto;padding-inline:var(--gut-l) var(--gut-r)}
+.show3d .sx-intro .eyebrow{font-size:13px;font-weight:600;color:var(--brass)}
+.show3d .sx-intro h2{margin-top:16px}
+.show3d .sx-intro p{max-width:560px;margin-top:18px;font-size:17px;line-height:1.6;color:var(--on-dark-muted)}
+.sx-track{position:relative}
+.sx-stage{position:relative}
+.sx-canvas{display:block;width:100%;height:100%}
+.sx-hud{display:none}
+.sx-wave{display:none}
+/* flat mode (no JS, reduced motion, weak phones, no WebGL, low frame rate) */
+.show3d.is-flat .sx-canvas{display:none}
+.show3d.is-flat .sx-stops{display:grid;gap:28px;max-width:1280px;margin:0 auto;padding:0 var(--gut-r) 24px var(--gut-l)}
+.show3d.is-flat .sx-stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,var(--th-bg2) 0%,color-mix(in srgb,var(--th-bg2) 80%,var(--th-bg)) 22%,color-mix(in srgb,var(--th-bg2) 45%,var(--th-bg)) 50%,color-mix(in srgb,var(--th-bg2) 15%,var(--th-bg)) 78%,var(--th-bg) 100%);
+  box-shadow:0 18px 50px -18px var(--th-glow)}
+.show3d.is-flat .sx-ph{display:block;width:100%;height:auto;align-self:center}
+.show3d.is-flat .sx-card{padding:36px 32px;align-self:center}
+@media (max-width:760px){.show3d.is-flat .sx-stop{grid-template-columns:1fr}.show3d.is-flat .sx-card{padding:26px 22px 30px}}
+/* 3D mode */
+.show3d.is-3d .sx-track{height:calc(var(--n,8) * 100svh)}
+.show3d.is-3d .sx-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--th-bg);z-index:1}
+.show3d.is-3d .sx-ph{display:none}
+.show3d.is-3d .sx-stops{position:absolute;inset:0;pointer-events:none}
+.show3d.is-3d .sx-stop{position:absolute;left:var(--gut-l);top:50%;width:min(420px,40vw);transform:translateY(-44%);opacity:0;transition:opacity .45s var(--ease-entrance),transform .55s var(--ease-entrance)}
+.show3d.is-3d .sx-stop.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.show3d.is-3d .sx-card{padding:30px 28px 32px;border-radius:4px;background:var(--th-bg);background:color-mix(in srgb,var(--th-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb,var(--th-accent) 28%,transparent);box-shadow:0 24px 60px -20px var(--th-glow)}
+.show3d.is-3d .sx-hud{display:flex;position:absolute;right:var(--gut-r);bottom:28px;align-items:center;gap:14px;font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--on-dark);z-index:2;font-variant-numeric:tabular-nums slashed-zero}
+.show3d.is-3d .sx-hud i{display:block;width:120px;height:3px;background:color-mix(in srgb,var(--on-dark) 22%,transparent);border-radius:3px;overflow:hidden}
+.show3d.is-3d .sx-hud b{display:block;height:100%;width:0;background:var(--th-accent)}
+.show3d.is-3d .sx-wave{display:block;position:absolute;left:0;right:0;height:150px;z-index:2;pointer-events:none}
+.show3d.is-3d .sx-wave svg{display:block;width:100%;height:100%}
+.sx-wave.top{top:-1px}.sx-wave.bot{bottom:-1px;transform:scaleY(-1)}
+@media (max-width:760px){
+  .show3d.is-3d .sx-stop{left:var(--gut-l);right:var(--gut-r);width:auto;top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateY(16px)}
+  .show3d.is-3d .sx-stop.on{transform:none}
+  .show3d.is-3d .sx-card{padding:20px 20px 22px}
+  .show3d.is-3d .sx-hud{top:92px;bottom:auto;right:var(--gut-r)}
+  .show3d.is-3d .sx-hud i{width:72px}
+}
+/* card content */
+.sx-card .spec{font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--th-accent)}
+.sx-card h3{font-family:var(--f-display);font-weight:500;font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:12px 0 12px;color:var(--on-dark)}
+.sx-card p{font-size:16px;line-height:1.6;color:var(--on-dark);margin:0 0 22px}
+@media (max-width:760px){.sx-card h3{font-size:24px;margin:8px 0}.sx-card p{font-size:15px;margin-bottom:16px}}
+.sx-card .xadd,.sx-card .xpick{white-space:nowrap}
+.sx-card .xpick{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid color-mix(in srgb,var(--th-accent) 55%,transparent);background:transparent;color:var(--on-dark);font:600 13px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .25s,color .25s,transform .25s}
+.sx-card .xpick:hover,.sx-card .xpick.on{background:var(--th-accent);color:var(--navy);transform:translateY(-2px)}
+.sx-card .xpick:focus-visible,.sx-card .xadd:focus-visible{outline:2px solid var(--th-accent);outline-offset:3px}
+.show3d .sx-out{max-width:1280px;margin:0 auto;padding:64px var(--gut-r) 150px var(--gut-l)}
+.show3d .sx-out p{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0 0 22px;color:var(--on-dark)}
+.show3d .sx-out .cta{white-space:nowrap}
+.show3d h2{font-size:clamp(44px,5.4vw,80px);line-height:1}
+.show3d h2 em{color:var(--brass)}
+</style>
 <script>
 /* if any photo fails to load, retry it straight from the server (up to 2 times) */
 document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var n=+(t.dataset.retry||0);if(n>=2)return;t.dataset.retry=n+1;var u=t.getAttribute("src").split("&r=")[0];setTimeout(function(){t.src=u+(u.indexOf("?")<0?"?":"&")+"r="+Date.now();},400*(n+1));},true);
@@ -863,6 +921,25 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
   </section>
 
 </div>
+
+<section class="show3d on-dark is-flat" id="showcase" aria-labelledby="show-h" style="--n:8">
+  <div class="sx-intro"><div class="eyebrow">The lineup</div><h2 id="show-h">Pick your <em>pour.</em></h2><p>Scroll through the bar experiences and finishing touches, then add your favorites to your quote.</p></div>
+  <div class="sx-track" id="sx-track"><div class="sx-wave top" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="sxw-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090F12"/><stop offset=".25" stop-color="#090F12" stop-opacity=".93"/><stop offset=".45" stop-color="#090F12" stop-opacity=".74"/><stop offset=".62" stop-color="#090F12" stop-opacity=".48"/><stop offset=".78" stop-color="#090F12" stop-opacity=".22"/><stop offset=".9" stop-color="#090F12" stop-opacity=".07"/><stop offset="1" stop-color="#090F12" stop-opacity="0"/></linearGradient></defs><path d="M0 0H1440V58C1320 76 1210 92 1080 86C930 79 820 46 690 44C540 42 430 84 290 92C180 98 80 84 0 70Z" fill="#090F12"/><path d="M0 60C90 78 190 100 300 96C440 90 550 52 700 54C830 56 940 92 1090 98C1220 103 1330 86 1440 70V150H0Z" fill="url(#sxw-top)" transform="translate(0,-2)"/></svg></div>
+    <div class="sx-stage" id="sx-stage"><canvas class="sx-canvas" id="sx-canvas" aria-hidden="true"></canvas><div class="sx-hud" aria-hidden="true"><span id="sx-num">01</span><i><b id="sx-bar"></b></i><span>08</span></div>
+      <div class="sx-stops" id="sx-stops">
+        <article class="sx-stop" data-img="/saddle-up-drinks-full-service-bar-horse-trailer-interior.webp?v=40" data-w="720" data-h="960"><img class="sx-ph" src="/saddle-up-drinks-full-service-bar-horse-trailer-interior.webp?v=40" width="720" height="960" alt="Inside the Saddle Up trailer bar with a signature drinks sign, dried citrus and a pampas arrangement" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Alcohol included</div><h3>Full-Service Bar Experience</h3><p>The full bar experience, brought to you. Saddle Up provides beer, wine, champagne, and three signature drinks, served by two bartenders with a custom-designed menu and every detail handled from setup to cleanup.</p><a class="xadd" href="#book" data-svc="Full-Service Bar Experience" data-label="Plan your bar"><span class="xadd-l">Plan your bar</span><span aria-hidden="true">&rarr;</span></a></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-bartenders-wooden-portable-bar.webp?v=40" data-w="540" data-h="960"><img class="sx-ph" src="/saddle-up-drinks-bartenders-wooden-portable-bar.webp?v=40" width="540" height="960" alt="Two Saddle Up bartenders smiling behind a wooden portable bar with a tray of flowers" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">You provide the alcohol</div><h3>Mobile Bartending Services</h3><p>A beautifully styled bar and a team ready to pour. You provide your preferred alcohol, while our two bartenders bring fresh juices, infused syrups, garnishes, ice, and a custom menu for your celebration.</p><a class="xadd" href="#book" data-svc="Mobile Bartending Services" data-label="Plan your bar"><span class="xadd-l">Plan your bar</span><span aria-hidden="true">&rarr;</span></a></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-horse-trailer-coffee-matcha-bar-sacramento.webp?v=40" data-w="960" data-h="720"><img class="sx-ph" src="/saddle-up-drinks-horse-trailer-coffee-matcha-bar-sacramento.webp?v=40" width="960" height="720" alt="The Saddle Up horse trailer set up as a coffee bar with menus, pumpkins and a welcome sign" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Book on its own or add to your event</div><h3>Gourmet Coffee &amp; Matcha Bar</h3><p>Coffee and matcha belong at every gathering. Bring customizable flavors and a beautifully styled bar to morning meetings, celebrations, or a little pick-me-up along the way.</p><a class="xadd" href="#book" data-svc="Gourmet Coffee &amp; Matcha Bar" data-label="Plan your coffee &amp; matcha bar"><span class="xadd-l">Plan your coffee &amp; matcha bar</span><span aria-hidden="true">&rarr;</span></a></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-bubbly-bar-champagne-wall-neon-sign.webp?v=40" data-w="720" data-h="960"><img class="sx-ph" src="/saddle-up-drinks-bubbly-bar-champagne-wall-neon-sign.webp?v=40" width="720" height="960" alt="Saddle Up Drinks Bubbly Bar: champagne wall with glasses under a neon sign" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Drink experience</div><h3>Bubbly Bar</h3><p>Make the toast part of the experience with our champagne wall, glasses, four juices, fruit, garnishes, and a custom menu.</p><button type="button" class="xpick" data-pick="addon" data-val="Bubbly Bar" aria-pressed="false"><span class="xp-l">+ Add</span></button></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-frozen-drink-bar.webp?v=40" data-w="960" data-h="641"><img class="sx-ph" src="/saddle-up-drinks-frozen-drink-bar.webp?v=40" width="960" height="641" alt="Saddle Up Drinks Frozen Drink Bar: drink dispensers under a fringed white umbrella" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Drink experience</div><h3>Frozen Drink Bar</h3><p>Something cool for your celebration, complete with a custom cocktail menu, garnish tray, cups, delivery, setup, and breakdown.</p><button type="button" class="xpick" data-pick="addon" data-val="Frozen Drink Bar" aria-pressed="false"><span class="xp-l">+ Add</span></button></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-self-serve-canned-coffee-matcha-drinks.webp?v=40" data-w="540" data-h="960"><img class="sx-ph" src="/saddle-up-drinks-self-serve-canned-coffee-matcha-drinks.webp?v=40" width="540" height="960" alt="Baskets of Saddle Up canned coffee and matcha drinks" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Drink experience</div><h3>Self-Serve Canned Drinks Station</h3><p>An easy, beautifully presented drink station guests can enjoy at their own pace, with a selection planned around your event.</p><button type="button" class="xpick" data-pick="addon" data-val="Self-Serve Canned Drinks" aria-pressed="false"><span class="xp-l">+ Add</span></button></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-flower-bloom-bar.webp?v=40" data-w="960" data-h="639"><img class="sx-ph" src="/saddle-up-drinks-flower-bloom-bar.webp?v=40" width="960" height="639" alt="Saddle Up Drinks Flower Bloom Bar: table surrounded by buckets of fresh flowers" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Guest experience</div><h3>Flower Bloom Bar</h3><p>A little creativity, a lot of color, and something lovely to take home. Guests create their own bouquets at our flower bloom bar.</p><button type="button" class="xpick" data-pick="addon" data-val="Flower Bloom Bar" aria-pressed="false"><span class="xp-l">+ Add</span></button></div></article>
+        <article class="sx-stop" data-img="/saddle-up-drinks-signature-cocktails-branded-cups.webp?v=40" data-w="800" data-h="530" data-cup="1"><img class="sx-ph" src="/saddle-up-drinks-signature-cocktails-branded-cups.webp?v=40" width="800" height="530" alt="Signature cocktails in Saddle Up branded cups with flower garnishes" loading="lazy" decoding="async"><div class="sx-card"><div class="spec">Styling &amp; personalization</div><h3>Branded Cups &amp; Event Signage</h3><p>Personalize the experience with custom cup stickers and signage for your celebration or corporate event.</p><button type="button" class="xpick" data-pick="addon" data-val="Branded Cups &amp; Signage" aria-pressed="false"><span class="xp-l">+ Add</span></button></div></article>
+      </div>
+    </div><div class="sx-wave bot" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="sxw-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090F12"/><stop offset=".25" stop-color="#090F12" stop-opacity=".93"/><stop offset=".45" stop-color="#090F12" stop-opacity=".74"/><stop offset=".62" stop-color="#090F12" stop-opacity=".48"/><stop offset=".78" stop-color="#090F12" stop-opacity=".22"/><stop offset=".9" stop-color="#090F12" stop-opacity=".07"/><stop offset="1" stop-color="#090F12" stop-opacity="0"/></linearGradient></defs><path d="M0 0H1440V58C1320 76 1210 92 1080 86C930 79 820 46 690 44C540 42 430 84 290 92C180 98 80 84 0 70Z" fill="#090F12"/><path d="M0 60C90 78 190 100 300 96C440 90 550 52 700 54C830 56 940 92 1090 98C1220 103 1330 86 1440 70V150H0Z" fill="url(#sxw-bot)" transform="translate(0,-2)"/></svg></div>
+  </div>
+  <div class="sx-out"><p>Tell us the date, we&#8217;ll bring the bar.</p><a class="cta lg" href="#book">Check your date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
 
 <section class="book" id="book" aria-labelledby="book-h"><div class="xedge" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="ech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4BCCC" stop-opacity="0"/><stop offset="1" stop-color="#B4BCCC" stop-opacity="0.32"/></linearGradient><linearGradient id="ecb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4BCCC" stop-opacity="0"/><stop offset=".55" stop-color="#B4BCCC" stop-opacity="0.70"/></linearGradient><linearGradient id="ecm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCDCE0" stop-opacity="0"/><stop offset=".6" stop-color="#CCDCE0" stop-opacity="0.85"/></linearGradient><linearGradient id="ecf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE3" stop-opacity=".25"/><stop offset=".28" stop-color="#F6EFE3" stop-opacity=".92"/><stop offset=".42" stop-color="#F6EFE3"/></linearGradient></defs><rect width="1440" height="200" fill="url(#ech)"/><path d="M-173 230L-173 83.2C-148 81.1 -74 75.1 -24 71.0C26 66.8 75 62.8 125 58.3C174 53.7 224 45.6 274 43.7C323 41.9 373 41.8 422 47.3C472 52.9 522 69.2 571 76.9C621 84.7 670 91.9 720 93.9C770 96.0 819 91.0 869 89.5C918 88.0 968 87.0 1018 85.1C1067 83.2 1117 80.2 1166 77.9C1216 75.6 1266 73.0 1315 71.3C1365 69.6 1414 71.2 1464 67.9C1514 64.6 1588 54.2 1613 51.5L1613 230Z" fill="url(#ecb)"/><path d="M-173 230L-173 90.9C-150 89.2 -81 79.6 -35 80.5C10 81.4 56 89.9 102 96.3C148 102.8 193 115.5 239 119.2C285 122.8 331 119.0 377 118.2C422 117.3 468 115.8 514 114.0C560 112.3 606 109.3 651 107.5C697 105.6 743 104.8 789 103.0C834 101.1 880 100.0 926 96.4C972 92.7 1018 81.9 1063 81.2C1109 80.5 1155 86.6 1201 92.2C1247 97.8 1292 109.8 1338 114.8C1384 119.8 1430 121.5 1475 122.1C1521 122.7 1590 119.0 1613 118.4L1613 230Z" fill="url(#ecm)"/><path d="M0 260L0 144.1C18 143.9 74 143.7 111 143.0C148 142.3 185 141.2 222 140.0C258 138.7 295 137.1 332 135.7C369 134.3 406 132.6 443 131.5C480 130.4 517 131.3 554 129.0C591 126.7 628 120.2 665 118.0C702 115.8 738 113.6 775 115.9C812 118.3 849 127.6 886 132.2C923 136.9 960 141.4 997 143.8C1034 146.1 1071 146.6 1108 146.1C1145 145.5 1182 143.2 1218 140.5C1255 137.8 1292 131.9 1329 130.1C1366 128.3 1422 129.9 1440 129.9L1440 260Z" fill="url(#ecf)"/></svg></div>
   <div class="cowclip" aria-hidden="true"><div class="bg-canvas cow cow-d" id="book-contours"></div></div>
@@ -1560,5 +1637,6 @@ upd();
 ev=String(ev).slice(0,60);function go(){var b=null;document.querySelectorAll('.chip[data-group="event"]').forEach(function(c){if(c.getAttribute("data-val")===ev)b=c;});if(b&&b.getAttribute("aria-pressed")!=="true")b.click();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,400);});else setTimeout(go,400);}catch(e){}})();
 </script>
+<script type="module" src="/showcase-3d.js"></script>
 </body>
 </html>
