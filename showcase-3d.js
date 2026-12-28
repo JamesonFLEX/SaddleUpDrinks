@@ -98,6 +98,8 @@ function boot() {
   io.observe(track);
 
   async function start() {
+    if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+    await new Promise((r) => (window.requestIdleCallback || setTimeout)(r, { timeout: 600 }));
     let THREE;
     try { THREE = await import('/vendor/three.module.min.js'); } catch (e) { flat(); return; }
     run(THREE);
@@ -188,7 +190,7 @@ function boot() {
 
     /* ---------- loop: only while on screen ---------- */
     let cur = target().t, active = -1, visible = false, raf = 0, last = performance.now();
-    let fpsT = 0, fpsN = 0, fpsDone = false;
+    let fpsT0 = 0, fpsN = 0, fpsDone = /[?&]3d=1/.test(location.search);
     const lastTheme = { bg: [0, 0, 0], ac: [0, 0, 0] };
     const vis = new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, { rootMargin: '200px 0px' });
     vis.observe(track);
@@ -201,8 +203,12 @@ function boot() {
       if (!visible || document.hidden) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
 
-      /* frame-rate guard: under 24 fps for the first 2 seconds -> flat cards */
-      if (!fpsDone) { fpsT += dt; fpsN++; if (fpsT >= 2) { fpsDone = true; if (fpsN / fpsT < 24) { teardown(); return; } } }
+      /* frame-rate guard (real time, not capped dt): under 24 fps over the first 2 seconds -> flat cards */
+      if (!fpsDone) {
+        if (!fpsT0) fpsT0 = now; else fpsN++;
+        const el = (now - fpsT0) / 1000;
+        if (el >= 2 || (el > 0.5 && fpsN / el < 12)) { fpsDone = true; if (fpsN / el < 24) { teardown(); return; } }
+      }
 
       const tg = target();
       cur += (tg.t - cur) * Math.min(1, dt * 5.2);
