@@ -71,7 +71,8 @@ function boot() {
   const weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   let glOk = false;
   try { const t = document.createElement('canvas'); glOk = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) {}
-  if (reduce || weak || !glOk || /[?&]flat=1/.test(location.search)) { flat(); return; }
+  const force = /[?&]3d=1/.test(location.search);                                  /* testing: skip the weak-device checks */
+  if (!glOk || /[?&]flat=1/.test(location.search) || (!force && (reduce || weak))) { flat(); return; }
 
   sec.classList.remove('is-flat'); sec.classList.add('is-3d');
   stops.forEach((st, i) => { st.inert = i !== 0; st.classList.toggle('on', i === 0); });
