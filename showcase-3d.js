@@ -103,7 +103,7 @@ function boot() {
     await new Promise((r) => (window.requestIdleCallback || setTimeout)(r, { timeout: 600 }));
     let THREE;
     try { THREE = await import('/vendor/three.module.min.js'); } catch (e) { flat(); return; }
-    run(THREE);
+    try { run(THREE); } catch (e) { flat(); }                              /* any 3D failure -> plain cards */
   }
 
   function run(THREE) {
@@ -122,7 +122,7 @@ function boot() {
     const scene = new THREE.Scene();
     const WHITE = new THREE.Color(0xffffff), bgCol = new THREE.Color(), tmpA = new THREE.Color(), tmpB = new THREE.Color();
     scene.background = bgCol;
-    scene.fog = new THREE.Fog(bgCol, 9, 30);
+    scene.fog = new THREE.Fog(bgCol, 14, 40);
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
     const GAP = 6.2;
 
@@ -160,7 +160,7 @@ function boot() {
       if (cup) { W *= 0.78; H *= 0.78; }
       const frame = new THREE.Group();
       const fbox = new THREE.Mesh(new THREE.BoxGeometry(W + 0.14, H + 0.14, 0.09), brass); fbox.castShadow = true; frame.add(fbox);
-      const photoMat = new THREE.MeshBasicMaterial({ color: 0x2a3438 });
+      const photoMat = new THREE.MeshBasicMaterial({ color: 0x2a3438, toneMapped: false, fog: false });   /* true photo colors */
       const photo = new THREE.Mesh(new THREE.PlaneGeometry(W, H), photoMat); photo.position.z = 0.047; frame.add(photo);
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.34, 0.12), brass); post.position.y = -H / 2 - 0.17; frame.add(post);
       frame.position.set(0, 1.6 + 0.34 + 0.07 + H / 2, cup ? -0.75 : 0);
@@ -199,7 +199,8 @@ function boot() {
 
     function mix(a, b, f) { return [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * f); }
 
-    function tick(now) {
+    function tick(now) { try { frame(now); } catch (e) { teardown(); } }
+    function frame(now) {
       raf = 0;
       if (!visible || document.hidden) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -229,8 +230,8 @@ function boot() {
 
       /* camera dolly + gentle orbit; phones look lower so the pedestal sits above the card */
       const ph = isPhone(), x = cur * GAP, tm = now / 1000;
-      camera.position.set(x + (ph ? 0 : -1.9) + Math.sin(tm * 0.25) * 0.18, ph ? 3.4 : 3.1, ph ? 11 : 7.6);
-      camera.lookAt(x + (ph ? 0 : -1.9), ph ? 0.9 : 2.55, 0);
+      camera.position.set(x + (ph ? 0 : -1.9) + Math.sin(tm * 0.25) * 0.18, ph ? 3.4 : 3.0, ph ? 11 : 8.6);
+      camera.lookAt(x + (ph ? 0 : -1.9), ph ? 0.9 : 2.4, 0);
       spot.position.set(x, 7.5, 2.4); spot.target.position.set(x, 1.8, 0);
 
       items.forEach((it, k) => {
