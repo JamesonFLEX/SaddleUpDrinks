@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com 'sha256-bfa6R9xsb1VTQv+IDQHQYh/pCZzBFUR55YHbois4dW8=' 'sha256-owpOKlSdgCxcu9RiqLOOyrmP8D6zWfhlz3voVneJMck=' 'sha256-xdhZ3difIcVqXs4UkMsyvhXpyuogXZZvxys64gBaAZE=' 'sha256-ylBCQco1xgkf725bzy6tUd3wbZluucHu3jftRqgyC8o=' 'sha256-i9TChSt8zpVij4gkkrIQQCPsEudr6j0MRwtyNbnTzdY=' 'sha256-CMi87WQHmfpPrzgv+kghnPJMEOAsDpGhJHNQyc8sP/w=' 'sha256-zxqn8vfT3z1UXY91aPbVkfGq46BdPO0hYZdeoj5GeBk=' 'sha256-OZTUmDMNo64byYLlP5wFltgGxWYuo4cQ2cMwXz0rjyA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/guard.js"></script><script>window.addEventListener("error",function(e){document.title="ERR "+e.message+" @"+e.lineno+":"+e.colno;});</script>
+<script src="/guard.js"></script>
 <link rel="preload" as="image" href="/saddle-up-drinks-logo.webp?v=40" fetchpriority="high">
 <link rel="preload" as="image" href="/saddle-up-drinks-cowhide-pattern-dark.webp?v=40">
 <meta name="robots" content="noindex, nofollow">
@@ -1314,7 +1314,7 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
       if (!r.ok) throw new Error('bad status');
       try { sessionStorage.setItem('su_first', clean(st.name, 80).split(' ')[0] || ''); } catch (e) {}
       try { sessionStorage.setItem('su_lead', JSON.stringify({ t: Date.now(), event_type: st.event || '', service: st.svc || '' })); } catch (e) {}
-      window.location.href = '/thank-you.html?sent=1';   /* ga.js sends generate_lead once from here */
+      window.location.href = 'thank-you.html?sent=1';   /* ga.js sends generate_lead once from here */
     }).catch(function () {
       btn.dataset.sending = '';
       $('#su-err').hidden = false;
@@ -1472,7 +1472,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !menu.hi
 
 /* ---------- installable app ---------- */
 if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){ setTimeout(function(){ navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){}); },3000); });
+  window.addEventListener("load",function(){ setTimeout(function(){ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){}); },3000); });
 }
 var deferredInstall=null, installBtn=$("#install-btn"), iosTip=$("#ios-tip");
 var standalone=window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true;
