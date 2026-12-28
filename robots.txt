@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://saddleupdrinks.com/sitemap.xml
+Disallow: /preview-3d/
