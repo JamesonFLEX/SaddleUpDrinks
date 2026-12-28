@@ -745,7 +745,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .show3d.is-flat .sx-stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:4px;overflow:hidden;
   background:linear-gradient(135deg,var(--th-bg2) 0%,color-mix(in srgb,var(--th-bg2) 80%,var(--th-bg)) 22%,color-mix(in srgb,var(--th-bg2) 45%,var(--th-bg)) 50%,color-mix(in srgb,var(--th-bg2) 15%,var(--th-bg)) 78%,var(--th-bg) 100%);
   box-shadow:0 18px 50px -18px var(--th-glow)}
-.show3d.is-flat .sx-ph{display:block;width:100%;height:auto;align-self:center}
+.show3d.is-flat .sx-ph{display:block;width:auto;max-width:100%;height:auto;max-height:min(78svh,720px);margin:auto;align-self:center}
 .show3d.is-flat .sx-card{padding:36px 32px;align-self:center}
 @media (max-width:760px){.show3d.is-flat .sx-stop{grid-template-columns:1fr}.show3d.is-flat .sx-card{padding:26px 22px 30px}}
 /* 3D mode */
