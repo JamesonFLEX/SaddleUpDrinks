@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="J18hv6bP46Tp5tEKuE3OEEF1B4hrm8d5d71-QGOgGXM">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com 'sha256-bfa6R9xsb1VTQv+IDQHQYh/pCZzBFUR55YHbois4dW8=' 'sha256-owpOKlSdgCxcu9RiqLOOyrmP8D6zWfhlz3voVneJMck=' 'sha256-xdhZ3difIcVqXs4UkMsyvhXpyuogXZZvxys64gBaAZE=' 'sha256-CecnUP3yYkK6GZru5mFrlJm1tNDdPqlVnhT62JgbXI4=' 'sha256-i9TChSt8zpVij4gkkrIQQCPsEudr6j0MRwtyNbnTzdY=' 'sha256-CMi87WQHmfpPrzgv+kghnPJMEOAsDpGhJHNQyc8sP/w=' 'sha256-zxqn8vfT3z1UXY91aPbVkfGq46BdPO0hYZdeoj5GeBk=' 'sha256-OZTUmDMNo64byYLlP5wFltgGxWYuo4cQ2cMwXz0rjyA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com 'sha256-bfa6R9xsb1VTQv+IDQHQYh/pCZzBFUR55YHbois4dW8=' 'sha256-owpOKlSdgCxcu9RiqLOOyrmP8D6zWfhlz3voVneJMck=' 'sha256-xdhZ3difIcVqXs4UkMsyvhXpyuogXZZvxys64gBaAZE=' 'sha256-ylBCQco1xgkf725bzy6tUd3wbZluucHu3jftRqgyC8o=' 'sha256-i9TChSt8zpVij4gkkrIQQCPsEudr6j0MRwtyNbnTzdY=' 'sha256-CMi87WQHmfpPrzgv+kghnPJMEOAsDpGhJHNQyc8sP/w=' 'sha256-zxqn8vfT3z1UXY91aPbVkfGq46BdPO0hYZdeoj5GeBk=' 'sha256-OZTUmDMNo64byYLlP5wFltgGxWYuo4cQ2cMwXz0rjyA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="/guard.js"></script>
@@ -40,6 +40,8 @@
 <meta name="twitter:image:alt" content="Saddle Up Drinks luxury mobile horse trailer bar serving Greater Sacramento, California">
 <title>Sacramento Mobile Bar &amp; Bartenders | Saddle Up Drinks</title>
 <meta name="description" content="Sacramento mobile bar in a converted horse trailer, with two RBS-certified mobile bartenders. Weddings, corporate events &amp; parties. From $600.">
+<link rel="preload" href="fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css" media="print" id="gf">
 <script>document.getElementById("gf").media="all"</script>
 <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
@@ -50,8 +52,8 @@
   --navy:#0E1A20; --navy-2:#13232B; --ink:#14242D; --pitch:#090F12;
   --brass:#E0A458; --brass-hi:#FFC77A; --copper:#C7613C; --rust:#A4462A;
   --on-dark:#FFF8EE; --on-dark-muted:#C9BEAC; --muted:#4B5A60; --hair:#DCCFB9;
-  --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --f-body:"Jost", "Helvetica Neue", Arial, sans-serif;
+  --f-display:"Fraunces","Fraunces Fallback",Georgia,serif;
+  --f-body:"Plus Jakarta Sans","Jakarta Fallback","Helvetica Neue",Arial,sans-serif;
   --ease-entrance:cubic-bezier(.2,0,0,1); --ease-plate:cubic-bezier(.33,0,0,1);
   --gut-l:max(16px, env(safe-area-inset-left, 0px)); --gut-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:light;
@@ -67,7 +69,7 @@ a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(28px,var(--gut-l));padding-right:max(28px,var(--gut-r))}
 .eyebrow{font-family:var(--f-body);font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
 .on-dark .eyebrow{color:var(--brass)}
-h1,h2,h3,.hero-title{font-family:var(--f-display);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3,.hero-title{font-family:var(--f-display);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.02em}
 em{font-style:italic}
 p{margin:0}
 [data-reveal] .u{display:inline-block;will-change:transform,opacity}
@@ -299,20 +301,20 @@ p{margin:0}
 .phone a{font-family:var(--f-display);font-size:36px;text-decoration:none;color:var(--ink)}
 
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-.panel-wrap{position:relative;border-radius:30px;padding:3px;isolation:isolate}
+.panel-wrap{position:relative;border-radius:26px;padding:3px;isolation:isolate}
 .panel-wrap::before,.panel-wrap::after{content:"";position:absolute;border-radius:inherit;background:conic-gradient(from var(--ang),#FFC77A,#C7613C,#FFE9C4,#E0A458,#FFB25E,#C7613C,#FFC77A);animation:spinb 4s linear infinite}
 .panel-wrap::before{inset:0;z-index:-1}
-.panel-wrap::after{inset:-6px;filter:blur(26px);opacity:.75;z-index:-2;border-radius:36px}
+.panel-wrap::after{inset:-6px;filter:blur(26px);opacity:.75;z-index:-2;border-radius:26px}
 @keyframes spinb{to{--ang:360deg}}
-.panel{background:var(--paper);border-radius:27px;padding:40px;color:var(--ink)}
+.panel{background:var(--paper);border-radius:26px;padding:40px;color:var(--ink)}
 .plabels{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B777C}
 .plabels .cur{color:var(--rust);font-weight:500}
-.pbar{height:3px;background:rgba(20,36,45,.12);border-radius:3px;overflow:hidden;margin:16px 0 30px}
+.pbar{height:3px;background:rgba(20,36,45,.12);border-radius:6px;overflow:hidden;margin:16px 0 30px}
 .pfill{height:100%;background:linear-gradient(90deg,var(--copper),var(--brass));transition:width .6s var(--ease-entrance)}
 .q{font-family:var(--f-display);font-weight:500;font-size:36px;line-height:1.1;margin:0 0 6px}
 .qs{font-size:15px;color:var(--muted);margin:0 0 24px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.chip{min-height:56px;padding:12px 16px;border-radius:12px;border:1px solid rgba(20,36,45,.16);background:#fff;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .2s,transform .2s,background .2s}
+.chip{min-height:56px;padding:12px 16px;border-radius:16px;border:1px solid rgba(20,36,45,.16);background:#fff;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .2s,transform .2s,background .2s}
 .chip:hover{border-color:var(--rust);transform:translateY(-1px)}
 .chip.on{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
 .chip .tick{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;opacity:.45;flex-shrink:0}
@@ -321,7 +323,7 @@ p{margin:0}
 .chip.pk small{font-size:12.5px;opacity:.72}
 .field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.field input,.field textarea{min-height:52px;padding:13px 15px;border-radius:12px;border:1px solid rgba(20,36,45,.2);background:#fff;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input,.field textarea{min-height:52px;padding:13px 15px;border-radius:16px;border:1px solid rgba(20,36,45,.2);background:#fff;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
 .field textarea{min-height:92px;resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--rust);box-shadow:0 0 0 4px rgba(199,97,60,.35)}
 .field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
@@ -333,7 +335,7 @@ p{margin:0}
 .btn[disabled]{background:#cfd6d9;color:#7c8a90;cursor:not-allowed}
 .btn.loading{opacity:.7;pointer-events:none}
 .btn-ghost{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.summary{background:var(--ink);color:var(--on-dark);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-bottom:22px}
+.summary{background:var(--ink);color:var(--on-dark);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-bottom:22px}
 .summary span{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-hi)}
 .summary .sv{font-weight:400;font-size:15px}
 .su-err{color:var(--rust);font-size:14px;margin-top:14px}
@@ -370,7 +372,7 @@ p{margin:0}
   .brand b{font-size:18px}
   .badge{width:38px;height:38px}
   .cta .long{display:none}
-  .hero .hero-title{font-size:clamp(48px,14vw,72px)}
+  .hero .hero-title{font-size:clamp(42px,11.6vw,72px)}
   .lede{font-size:16.5px}
   .panels{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr}
@@ -445,7 +447,7 @@ p{margin:0}
 .gstage{position:relative;height:clamp(330px,40vw,470px);margin-top:26px;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none}
 .gstage:active{cursor:grabbing}
 .gring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.gcard{position:absolute;margin:0;overflow:hidden;border-radius:3px;background:#1a2a31;box-shadow:0 18px 40px rgba(14,26,32,.28);backface-visibility:hidden}
+.gcard{position:absolute;margin:0;overflow:hidden;border-radius:6px;background:#1a2a31;box-shadow:0 18px 40px rgba(14,26,32,.28);backface-visibility:hidden}
 .gcard img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .gctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}
 .gbtn{width:46px;height:46px;border:1px solid rgba(20,36,45,.25);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
@@ -458,7 +460,7 @@ p{margin:0}
 .glb.show{opacity:1}
 .glb[hidden]{display:none}
 .glb-fig{margin:0;max-width:min(92vw,1400px);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .28s cubic-bezier(.2,0,0,1),opacity .2s}
-.glb-fig img{display:block;max-width:min(92vw,1400px);max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 24px 60px rgba(14,26,32,.5);-webkit-user-drag:none;user-select:none}
+.glb-fig img{display:block;max-width:min(92vw,1400px);max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 24px 60px rgba(14,26,32,.5);-webkit-user-drag:none;user-select:none}
 .glb-fig figcaption{color:var(--on-dark-muted);font-size:14px;text-align:center;max-width:60ch;padding:0 16px}
 .glb-x{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .glb-nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:1px solid rgba(224,164,88,.5);background:rgba(9,15,18,.6);color:var(--brass-hi);font-size:22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
@@ -509,13 +511,13 @@ p{margin:0}
 .xpick{float:right;margin-left:10px;min-height:32px;padding:0 12px;border:1px solid rgba(224,164,88,.6);background:transparent;color:var(--brass-hi);font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .2s,color .2s}
 .mi-top .xpick{float:none;margin-left:auto}
 .xpick:hover,.xpick.on{background:var(--brass);color:var(--navy)}
-.tray{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;background:var(--navy);color:var(--on-dark);text-decoration:none;font-size:14px;border:1px solid rgba(224,164,88,.55);border-radius:40px;box-shadow:0 14px 34px rgba(14,26,32,.35);white-space:nowrap}
+.tray{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;background:var(--navy);color:var(--on-dark);text-decoration:none;font-size:14px;border:1px solid rgba(224,164,88,.55);border-radius:26px;box-shadow:0 14px 34px rgba(14,26,32,.35);white-space:nowrap}
 .tray[hidden]{display:none}
 .tray-n{min-width:30px;height:30px;border-radius:50%;background:var(--brass);color:var(--navy);display:grid;place-items:center;font-weight:500}
 .tray-go{color:var(--brass-hi);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-left:10px;border-left:1px solid rgba(255,255,255,.15)}
 .tray.bump{animation:trayb .45s cubic-bezier(.2,0,0,1)}
 @keyframes trayb{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.08)}100%{transform:translateX(-50%) scale(1)}}
-.picks{margin:-8px 0 20px;padding:12px 14px;border-radius:12px;background:rgba(224,164,88,.12);border:1px solid rgba(224,164,88,.4);font-size:14px;color:var(--ink);line-height:1.5}
+.picks{margin:-8px 0 20px;padding:12px 14px;border-radius:16px;background:rgba(224,164,88,.12);border:1px solid rgba(224,164,88,.4);font-size:14px;color:var(--ink);line-height:1.5}
 .picks small{display:block;color:var(--muted);margin-top:2px}
 @media (max-width:420px){.tray-t{display:none}}
 /* no-copy: block text selection + long-press menu; form fields stay usable */
@@ -534,7 +536,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
   .mi-top b{grid-column:1;min-width:0;white-space:nowrap}
   .mi-top .tag{grid-column:1;grid-row:2;justify-self:start}
   .mi-top .xpick{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0}
-  .xpick{clip-path:none;border-radius:2px}
+  .xpick{clip-path:none;border-radius:6px}
   .row>*,.mgroup summary,.mlist li{min-width:0}
   .xadd-l,.spec,.row h3,.mi-top b,.mgroup summary>span:first-child{max-width:100%}
   .eyebrow{text-wrap:balance}
@@ -556,7 +558,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
 @media (max-width:700px){
   .mcta{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:89;display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(14,26,32,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(224,164,88,.45);box-shadow:0 14px 34px rgba(14,26,32,.35);transform:translateY(0);opacity:1;transition:transform .3s ease,opacity .3s ease}
   .mcta[hidden]{display:flex;transform:translateY(140%);opacity:0;pointer-events:none}
-  .mcta a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;text-decoration:none;font:500 12.5px/1 var(--f-body,Jost,sans-serif);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .mcta a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;text-decoration:none;font:500 12.5px/1 var(--f-body,"Plus Jakarta Sans",sans-serif);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   .mcta-call{flex:0 0 auto;padding:0 18px;color:#FFF8EE;border:1px solid rgba(255,248,238,.25)}
   .mcta-book{flex:1;color:#1B120A;background:linear-gradient(180deg,#F7CB86,#E0A458 55%,#C4853F)}
 }
@@ -606,7 +608,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
 .ghost:active,.btn-ghost:active{translate:0 1px;transform:none}
 
 /* sticky bar + picks bar: square-cut western shapes, no ovals */
-.tray{border-radius:14px}
+.tray{border-radius:16px}
 @media (max-width:700px){
   .mcta{border-radius:16px;padding:7px 8px}
   .mcta a{border-radius:0;position:relative;isolation:isolate}
@@ -668,7 +670,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
 .xadd:active,.xpick:active,.back:active{translate:0 1px}
 /* form step tabs: raised pills that stand off the card */
 .plabels{gap:10px}
-.plabels span{flex:1;text-align:center;padding:10px 6px;border-radius:10px;background:linear-gradient(180deg,#fff,#F3EBDD);border:1px solid rgba(20,36,45,.10);box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(20,36,45,.12),0 10px 20px -8px rgba(20,36,45,.28);white-space:nowrap}
+.plabels span{flex:1;text-align:center;padding:10px 6px;border-radius:16px;background:linear-gradient(180deg,#fff,#F3EBDD);border:1px solid rgba(20,36,45,.10);box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(20,36,45,.12),0 10px 20px -8px rgba(20,36,45,.28);white-space:nowrap}
 .plabels span.cur{background:linear-gradient(180deg,#FFF6E8,#F6DDB8);border-color:rgba(181,81,47,.45);box-shadow:0 1px 0 #fff inset,0 3px 6px rgba(181,81,47,.22),0 14px 24px -8px rgba(181,81,47,.45)}
 @media (max-width:520px){.plabels{gap:5px;letter-spacing:.08em;font-size:12px}.plabels span{padding:8px 2px}}
 .fsoc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -686,7 +688,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-selec
 .sign .legal .evf a{display:inline;font:inherit;line-height:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .sign .legal .evf a:hover{color:var(--brass-hi)}
 /* keyboard focus is always visible */
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #E0A458;outline-offset:3px;border-radius:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #E0A458;outline-offset:3px;border-radius:6px}
 /* gentle depth on the why-us cards and photos */
 .pillar{overflow:hidden;transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
 .pillar img{transition:transform .7s cubic-bezier(.2,0,0,1)}
@@ -712,7 +714,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .area-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
 .area-book{color:#F7CB86;text-decoration:underline;text-underline-offset:4px;font:500 13px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:860px){
-  .area-card{grid-template-columns:1fr;border-radius:20px}
+  .area-card{grid-template-columns:1fr;border-radius:26px}
   .area-b{padding-left:clamp(26px,3.6vw,52px);border-radius:50% 50% 0 0 / 26px 26px 0 0}
   .area-links{grid-template-columns:1fr}
 }
@@ -1025,8 +1027,8 @@ document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!==
         <div><h4>Explore</h4><nav aria-label="Footer"><a href="#difference" data-reveal="letters" data-stagger="22">Why us</a><a href="#offerings" data-reveal="letters" data-stagger="22" data-delay="120">Offerings</a><a href="#book" data-reveal="letters" data-stagger="22" data-delay="240">Plan your bar</a></nav></div>
         <div class="contact"><h4>Contact</h4><a href="tel:9162247557">916-224-7557</a><a href="mailto:Saddleupdrinks@gmail.com" style="font-size:20px">Saddleupdrinks@gmail.com</a><p>Serving the greater Sacramento area. Travel within 50 miles included.</p><div class="fsoc"><a href="https://www.instagram.com/saddleupdrinks/" target="_blank" rel="noopener" aria-label="Saddle Up Drinks on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/profile.php?id=61584538545769" target="_blank" rel="noopener" aria-label="Saddle Up Drinks on Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg><span>Facebook</span></a></div></div>
       </div>
-      <div class="rise" id="rise"><div class="halo" aria-hidden="true"></div><div class="spin3d" id="spin3d" role="img" aria-label="Saddle Up Drinks logo"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(4px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(2.7px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(1.3px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(0px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-1.3px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-2.7px)"><img class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-4px)"><img class="f" src="saddle-up-drinks-logo.webp?v=40" alt=""><img class="b" src="saddle-up-drinks-logo.webp?v=40" alt=""></div></div>
-      <div class="install-row"><button class="install" id="install-btn" type="button" hidden><span class="badge"><img decoding="async" src="saddle-up-drinks-logo.webp?v=40" alt=""></span><span><small>Saddle Up app</small>Install on this phone</span></button><p class="ios-tip" id="ios-tip" hidden>Add the Saddle Up app to your phone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p></div>
+      <div class="rise" id="rise"><div class="halo" aria-hidden="true"></div><div class="spin3d" id="spin3d" role="img" aria-label="Saddle Up Drinks logo"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(4px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(2.7px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(1.3px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(0px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-1.3px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-2.7px)"><img loading="lazy" decoding="async" class="l" src="saddle-up-drinks-logo.webp?v=40" alt="" aria-hidden="true" style="transform:translateZ(-4px)"><img loading="lazy" decoding="async" class="f" src="saddle-up-drinks-logo.webp?v=40" alt=""><img loading="lazy" decoding="async" class="b" src="saddle-up-drinks-logo.webp?v=40" alt=""></div></div>
+      <div class="install-row"><button class="install" id="install-btn" type="button" hidden><span class="badge"><img loading="lazy" decoding="async" decoding="async" src="saddle-up-drinks-logo.webp?v=40" alt=""></span><span><small>Saddle Up app</small>Install on this phone</span></button><p class="ios-tip" id="ios-tip" hidden>Add the Saddle Up app to your phone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p></div>
       <div class="legal"><span>© 2026 Saddle Up Drinks · Greater Sacramento, CA · <a href="privacy.html">Privacy Policy</a></span><nav class="evf" aria-label="Event services"><a href="wedding-bartending-sacramento/">Wedding bartending</a> · <a href="corporate-event-bartending-sacramento/">Corporate events</a> · <a href="private-party-bartending-sacramento/">Private parties</a> · <a href="horse-trailer-mobile-bar-sacramento/">Horse trailer bar</a></nav><span>Please drink responsibly. 21+ for alcoholic service.</span></div>
     </div>
   </div>
@@ -1366,7 +1368,7 @@ var imgs=$$("img").filter(function(i){return !i.complete && i.loading!=="lazy";}
 function tick(){ done++; target=clamp(done/total,0,1)*0.92; }
 imgs.forEach(function(i){ i.addEventListener("load",tick,{once:true}); i.addEventListener("error",tick,{once:true}); });
 var t0=performance.now(), fontsIn=!document.fonts;
-if(document.fonts){ document.fonts.ready.then(function(){ fontsIn=true; }); Promise.all([document.fonts.load('500 1em "Cormorant Garamond"'),document.fonts.load('300 1em Jost')]).then(function(){ fontsIn=true; },function(){ fontsIn=true; }); }
+if(document.fonts){ document.fonts.ready.then(function(){ fontsIn=true; }); Promise.all([document.fonts.load('500 1em "Fraunces"'),document.fonts.load('400 1em "Plus Jakarta Sans"')]).then(function(){ fontsIn=true; },function(){ fontsIn=true; }); }
 animate(function(t,dt){
   prog.t=target; prog.step(dt); var v=clamp(prog.v,0,1);
   fill.style.clipPath="inset("+((1-v)*100).toFixed(2)+"% 0 0 0)"; meter.style.width=(v*100).toFixed(2)+"%"; lbl.textContent="Saddling up · "+Math.round(v*100)+"%";
